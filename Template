@@ -1,0 +1,76 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int main() {
+    string date;
+    double salary;
+
+    vector<string> expenseNames;
+    vector<double> expenseAmounts;
+
+    string expenseName;
+    double expenseAmount;
+    double totalExpenses = 0.0;
+
+    // Input date and salary
+    cout << "Enter date (e.g. 2025-12-25): ";
+    getline(cin, date);
+
+    cout << "Enter monthly salary: R ";
+    cin >> salary;
+    cin.ignore(); // clear input buffer
+
+    cout << "\nEnter your expenses (type 'done' to finish)\n\n";
+
+    // Expense input loop
+    while (true) {
+        cout << "Expense name: ";
+        getline(cin, expenseName);
+
+        if (expenseName == "done") {
+            break;
+        }
+
+        cout << "Expense amount: R ";
+        cin >> expenseAmount;
+        cin.ignore(); // clear input buffer
+
+        expenseNames.push_back(expenseName);
+        expenseAmounts.push_back(expenseAmount);
+        totalExpenses += expenseAmount;
+    }
+
+    double remainder = salary - totalExpenses;
+
+    // Output slip
+    cout << "\n====================================\n";
+    cout << "           MONTHLY BUDGET SLIP       \n";
+    cout << "====================================\n";
+
+    cout << left << setw(25) << "Date:" << date << endl;
+    cout << left << setw(25) << "Salary:"
+         << "R " << fixed << setprecision(2) << salary << endl;
+
+    cout << "\n------------- EXPENSES --------------\n";
+
+    for (size_t i = 0; i < expenseNames.size(); i++) {
+        cout << left << setw(20) << expenseNames[i]
+             << "R " << fixed << setprecision(2)
+             << expenseAmounts[i] << endl;
+    }
+
+    cout << "------------------------------------\n";
+    cout << left << setw(25) << "Total Expenses:"
+         << "R " << totalExpenses << endl;
+    cout << left << setw(25) << "Remaining Balance:"
+         << "R " << remainder << endl;
+
+    cout << "====================================\n";
+
+    return 0;
+}
+
